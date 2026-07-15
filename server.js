@@ -73,6 +73,20 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
+// Export the full conversation as a downloadable Markdown file.
+// Body: { title, messages: [{role, content}] }
+app.post('/api/export', (req, res) => {
+  const { title = 'OllamaChat Conversation', messages = [] } = req.body || {};
+  const lines = [`# ${title}`, '', `> Exported from OllamaChat on ${new Date().toISOString()}`, ''];
+  for (const m of messages) {
+    const who = m.role === 'user' ? '🧑 You' : '🦙 Assistant';
+    lines.push(`### ${who}`, '', m.content || '', '');
+  }
+  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="ollamachat-${Date.now()}.md"`);
+  res.send(lines.join('\n'));
+});
+
 app.listen(PORT, () => {
   console.log(`OllamaChat running at http://localhost:${PORT}`);
   console.log(`Using Ollama at ${OLLAMA_URL}`);
