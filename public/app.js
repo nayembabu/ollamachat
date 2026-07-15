@@ -1,6 +1,7 @@
 const chat = document.getElementById('chat');
 const input = document.getElementById('input');
 const sendBtn = document.getElementById('send');
+const exportBtn = document.getElementById('export');
 const modelSel = document.getElementById('model');
 const statusEl = document.getElementById('status');
 
@@ -77,7 +78,28 @@ async function send() {
   }
 }
 
+async function exportChat() {
+  if (messages.length === 0) {
+    statusEl.textContent = 'Nothing to export yet.';
+    return;
+  }
+  const resp = await fetch('/api/export', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: 'OllamaChat Conversation', messages }),
+  });
+  const blob = await resp.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ollamachat-${Date.now()}.md`;
+  a.click();
+  URL.revokeObjectURL(url);
+  statusEl.textContent = 'Chat exported ✓';
+}
+
 sendBtn.addEventListener('click', send);
+exportBtn.addEventListener('click', exportChat);
 input.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
