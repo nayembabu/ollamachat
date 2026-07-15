@@ -2,10 +2,19 @@ const chat = document.getElementById('chat');
 const input = document.getElementById('input');
 const sendBtn = document.getElementById('send');
 const exportBtn = document.getElementById('export');
+const themeBtn = document.getElementById('theme');
 const modelSel = document.getElementById('model');
 const statusEl = document.getElementById('status');
 
 let messages = [];
+
+// Theme persistence
+const savedTheme = localStorage.getItem('ollamachat-theme');
+if (savedTheme === 'light') document.body.classList.add('light');
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  localStorage.setItem('ollamachat-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+});
 
 async function loadModels() {
   statusEl.textContent = 'Loading models…';
