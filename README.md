@@ -12,6 +12,8 @@ A **privacy-first, 100% local** AI chat interface that talks to [Ollama](https:/
 - 💬 **Streaming responses** — token-by-token, just like ChatGPT
 - 🧩 **Zero build step** — plain Node.js + vanilla JS, no webpack/vite
 - 🪶 **Tiny** — a single Express server and a few static files
+- 🌓 **Theme toggle** — light / dark with localStorage persistence
+- ⬇️ **Export** — save any conversation as Markdown, fully offline
 
 ## 🚀 Quick start
 
