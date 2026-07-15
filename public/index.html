@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OllamaChat — Private Local AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🦙 OllamaChat</div>
+    <div class="model-picker">
+      <label for="model">Model:</label>
+      <select id="model"><option>loading…</option></select>
+    </div>
+  </header>
+
+  <main class="chat" id="chat"></main>
+
+  <footer class="composer">
+    <textarea id="input" placeholder="Type a message… (Enter to send, Shift+Enter for newline)" rows="2"></textarea>
+    <button id="send">Send</button>
+  </footer>
+
+  <div class="status" id="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

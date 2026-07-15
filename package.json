@@ -1,0 +1,25 @@
+{
+  "name": "ollamachat",
+  "version": "1.0.0",
+  "description": "A privacy-first, local AI chat UI that runs entirely on your machine using Ollama. No API keys, no cloud, no tracking.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ollama",
+    "ai",
+    "chat",
+    "local-ai",
+    "privacy",
+    "llm",
+    "chatbot",
+    "offline"
+  ],
+  "author": "Nayem Babu",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
